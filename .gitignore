@@ -1,3 +1,5 @@
 node_modules
 proxy/node_modules
 package-lock.json
+.angular/
+dist/
