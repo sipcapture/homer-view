@@ -24,7 +24,7 @@ describe('TabQosComponent', () => {
 
     expect(() => fixture.detectChanges()).not.toThrow();
     expect(component).toBeTruthy();
-    expect(component.chartOptions.scales?.y?.beginAtZero).toBe(true);
+    expect((component.chartOptions.scales as any)?.y?.beginAtZero).toBe(true);
     expect(component.yAxisFormatter(2048)).toBeTruthy();
   });
 });
