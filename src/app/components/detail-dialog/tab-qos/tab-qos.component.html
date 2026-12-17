@@ -7,12 +7,12 @@
   <h5 *ngIf="isRTP">RTP</h5>
   <div class="responcive">
     <div class="chart-container">
-      <canvas *ngIf="!isNoDataRTP" baseChart #rtpChart='base-chart'
+      <canvas *ngIf="!isNoDataRTP" baseChart #rtpChart
         [datasets]="chartDataRTP"
         [labels]="chartLabelsRTP"
         [options]="chartOptions"
         [legend]="chartLegend"
-        [chartType]="chartType">
+        [type]="chartType">
       </canvas>
       <div *ngIf="isNoDataRTP" class="nodata" >
         <div [ngStyle]="{'backgroundColor':color}" class='nodata-card'>
@@ -22,7 +22,6 @@
           </div>
         </div>
       </div>
-      <!-- [colors]="lineChartColorsRTP" -->
     </div>
     
 
@@ -76,12 +75,12 @@
   <h5 *ngIf="isRTCP">RTCP</h5>
   <div class="responcive">
     <div class="chart-container">
-      <canvas *ngIf="!isNoDataRTCP" baseChart #rtcpChart='base-chart'
+      <canvas *ngIf="!isNoDataRTCP" baseChart #rtcpChart
         [datasets]="chartData"
         [labels]="chartLabels"
         [options]="chartOptions"
         [legend]="chartLegend"
-        [chartType]="chartType">
+        [type]="chartType">
       </canvas>
       <div *ngIf="isNoDataRTCP" class="nodata" >
         <div [ngStyle]="{'backgroundColor':color}" class='nodata-card'>
@@ -91,7 +90,6 @@
           </div>
         </div>
       </div>
-      <!-- [colors]="lineChartColors" -->
     </div>
     
 
