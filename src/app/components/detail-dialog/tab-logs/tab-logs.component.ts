@@ -1,6 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
+    standalone: false,
   selector: 'app-tab-logs',
   templateUrl: './tab-logs.component.html',
   styleUrls: ['./tab-logs.component.css']

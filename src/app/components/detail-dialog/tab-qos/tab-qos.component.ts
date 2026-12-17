@@ -1,11 +1,12 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { Chart, ChartType, ChartDataSets, ChartColor } from 'chart.js';
-import { Label, Color, BaseChartDirective } from 'ng2-charts';
-import * as moment from 'moment';
+import { ChartDataset, ChartOptions } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
+import moment from 'moment';
 
 import { Functions } from '@app/helpers/functions';
 
 @Component({
+    standalone: false,
     selector: 'app-tab-qos',
     templateUrl: './tab-qos.component.html',
     styleUrls: ['./tab-qos.component.scss'],
@@ -21,132 +22,118 @@ export class TabQosComponent implements OnInit {
     @Output() haveData = new EventEmitter();
     isError = false;
     errorMessage: any;
-    @ViewChild('rtpChart', { static: false }) rtpChart: BaseChartDirective;
-    @ViewChild('rtcpChart', { static: false }) rtcpChart: BaseChartDirective;
+    @ViewChild('rtpChart') rtpChart: BaseChartDirective;
+    @ViewChild('rtcpChart') rtcpChart: BaseChartDirective;
     color: any;
     labels: Array<any> = [];
     isRTCP = false;
     isRTP = false;
     isNoDataRTP = false;
     isNoDataRTCP = false;
-    public chartDataRTP: ChartDataSets[] = [
+    public chartDataRTP: ChartDataset<'bar'>[] = [
         {
             data: [],
             label: 'TOTAL_PK',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'EXPECTED_PK',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'JITTER',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'MOS',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'DELTA',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'PACKET_LOSS',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         },
     ];
 
-    public chartLabelsRTP: Label[] = [];
-    public lineChartColorsRTP: Color[] = [];
-
-    public chartOptions: any = {
+    public chartLabelsRTP: string[] = [];
+    public chartOptions: ChartOptions<'bar'> = {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-            yAxes: [{
+            y: {
+                beginAtZero: true,
                 ticks: {
-                    callback: this.yAxisFormatter.bind(this),
-                    beginAtZero: true
+                    callback: (value) => this.yAxisFormatter(value)
                 }
-            }]
+            }
         },
-        legend: {
-            display: false
+        plugins: {
+            legend: {
+                display: false
+            }
         }
     };
 
-    public chartLabels: Label[] = [];
-    public chartType: ChartType = 'bar';
+    public chartLabels: string[] = [];
+    public chartType: 'bar' = 'bar';
     public chartLegend = true;
-    public lineChartColors: Color[] = [];
-    public chartData: ChartDataSets[] = [
+    public chartData: ChartDataset<'bar'>[] = [
         {
             data: [],
             label: 'packets',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0,
         }, {
             data: [],
             label: 'octets',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'highest_seq_no',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'ia_jitter',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'lsr',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'mos',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         }, {
             data: [],
             label: 'packets_lost',
             backgroundColor: [],
             hoverBackgroundColor: [],
-            fill: false,
             borderWidth: 0
         },
     ];

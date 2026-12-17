@@ -53,12 +53,9 @@ module.exports = config;
 
 1. `cd homer-view`
 
-2. Run `npm install` to install dependencies.
+2. Run `npm ci` (or `npm install`) to install dependencies. Use the local Angular CLI via `npx ng` / npm scripts — a global CLI install is not required.
 
-3. Run `npm install -g @angular/cli` to install or update Angular CLI.
-
-
-4. configure your `environment.ts` with the correct `apiUrl`
+3. Configure your `environment.ts` with the correct `apiUrl`
 
 ```js
 ...
@@ -73,18 +70,18 @@ export const environment = {
 ...
 ```
 
-5. `npm run build` to build the Stand-Alone Angular Viewer. Or just jump to next step for running with the default environment.
+4. `npm run build` to build the Stand-Alone Angular Viewer (output in `dist/homer-view`). Or jump to the next step to run with the default environment.
 
-6. `ng serve --host=my.server.host --port=4200` to serve the app replacing the `4200` with the port and `my.server.host` with the host you will use for the Homer-view. 
+5. `npm start -- --host=my.server.host --port=4200` to serve the app, replacing `4200` with the port and `my.server.host` with the host you will use for Homer-view.
 
-7. Access the application at `http://my.server.host:4200/`
+6. Access the application at `http://my.server.host:4200/`
 
-8. Test the Homer-view app with the parameters of a call stored in your server.
+7. Test the Homer-view app with the parameters of a call stored in your server.
 
 #### Example
 * `http://localhost:4200/?id=16697926&callid=3orfbk@127.0.0.1&from=1574632800000&to=1577224799000`
 
-9. If you have errors in the console it should be because now the `?id=` param is needed. And the queries you made before are stored on local storage.
+8. If you have errors in the console it should be because now the `?id=` param is needed. And the queries you made before are stored on local storage.
 
 Just clean local storage and refresh the browser.
 

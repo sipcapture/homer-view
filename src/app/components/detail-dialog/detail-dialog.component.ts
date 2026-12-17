@@ -14,6 +14,7 @@ import { PreferenceAdvancedService } from '@app/services';
 import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector: 'app-detail-dialog',
     templateUrl: './detail-dialog.component.html',
     styleUrls: ['./detail-dialog.component.scss'],

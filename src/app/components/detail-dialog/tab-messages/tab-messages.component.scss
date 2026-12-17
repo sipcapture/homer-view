@@ -15,17 +15,17 @@
 			}
 		}
 	}
-	.mat-tab-body-content{
+	.mat-mdc-tab-body-content{
 		overflow-x:hidden !important;
 	}
-	td.mat-cell{
+	td.mat-mdc-cell{
 		border-bottom-style:unset !important;
 		border-right-style: solid !important;
 		border-right-width: 1px !important;
 		border-right-color: lightgray !important;
 		padding-left:5px !important;
 		color:rgb(33, 51, 71);
-		&:last-child.mat-cell {
+		&:last-child.mat-mdc-cell {
 			border-right-style: unset !important;
 		}
 	}
@@ -34,7 +34,7 @@
 		padding-left: 5px !important;
 	}
 	
-	.mat-row {
+	.mat-mdc-row {
 		&:nth-child(2n+1){
 			background-color: #DFF1FF;
 		}

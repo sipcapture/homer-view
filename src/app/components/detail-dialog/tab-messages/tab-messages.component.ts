@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Functions } from '../../../helpers/functions';
 import { ChangeDetectorRef } from '@angular/core';
 
@@ -20,6 +20,7 @@ export interface MesagesData {
 }
 
 @Component({
+    standalone: false,
     selector: 'app-tab-messages',
     templateUrl: './tab-messages.component.html',
     styleUrls: ['./tab-messages.component.scss'],

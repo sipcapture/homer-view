@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import * as moment from 'moment';
+import moment from 'moment';
 import { SessionStorageService, UserSettings } from './session-storage.service';
 
 

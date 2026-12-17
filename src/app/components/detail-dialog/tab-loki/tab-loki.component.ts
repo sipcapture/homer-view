@@ -3,6 +3,7 @@ import { DateTimeRangeService } from '../../../services/data-time-range.service'
 import { SearchRemoteService } from '../../../services';
 
 @Component({
+    standalone: false,
     selector: 'app-tab-loki',
     templateUrl: './tab-loki.component.html',
     styleUrls: ['./tab-loki.component.css']

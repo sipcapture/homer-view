@@ -1,51 +1,37 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
-@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500");
-@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
-@import url("//cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css");
+@use '@angular/material' as mat;
+@use 'theme.scss' as theme;
 
-@import '~@angular/material/theming';
-@import 'theme.scss';
-@include mat-core();
+@include mat.core();
 
-// using deeppurple-amber color combo: https://github.com/angular/material2/blob/master/src/lib/core/theming/prebuilt/deeppurple-amber.scss
-$primary: mat-palette($homerprimary);
-$accent:  mat-palette($homeraccent);
+$primary: mat.m2-define-palette(theme.$homerprimary);
+$accent: mat.m2-define-palette(theme.$homeraccent);
+$warn: mat.m2-define-palette(mat.$m2-red-palette);
 
-$theme: mat-light-theme($primary, $accent);
+$theme: mat.m2-define-light-theme((
+  color: (
+    primary: $primary,
+    accent: $accent,
+    warn: $warn,
+  ),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));
 
-// Include all theme styles for the components.
-@include angular-material-theme($theme);
+@include mat.all-component-themes($theme);
 
-// adjust the icons path
-// $ag-mat-icons-path: "~ag-grid-community/src/styles/ag-theme-material/icons/";
-// $ag-icons-path: "~ag-grid-community/src/styles/ag-theme-base/icons/";
-
-/* ag-grid */
-// changes the default icon color
 $icon-color: #0077f9;
-// changes the selected checkbox check mark color
 $accent-color: #0077f9;
 $header-height: 50px;
 $row-height: 40px;
 $row-border-width: 1px;
 $hover-color: cornsilk;
-//$border-color: #0077f9;
-
-/* 
-.ag-cell {
-	-webkit-user-select:text;
-	-moz-user-select:text;
-	-ms-user-select:text;
-	user-select:text;
-}
-*/
 
 a:not([href]){
-  cursor: pointer; 
-  -webkit-user-select: none; 
-  -moz-user-select: none; 
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
   user-select: none
 }
 
@@ -53,13 +39,8 @@ a:not([href]){
     background-color: #eee !important;
 }
 
-// @import "~ag-grid-community/dist/styles/ag-grid.css";
-
-$ag-mat-primary: mat-color($homerprimary);
-$ag-mat-accent: mat-color($homeraccent);
-
-//@import "~ag-grid-community/dist/styles/ag-theme-balham.css";
-// @import '~ag-grid-community/src/styles/ag-theme-material/sass/ag-theme-material';
+$ag-mat-primary: mat.m2-get-color-from-palette(theme.$homerprimary);
+$ag-mat-accent: mat.m2-get-color-from-palette(theme.$homeraccent);
 
 .material-icons.md-18 { font-size: 18px; }
 
@@ -79,7 +60,6 @@ $ag-mat-accent: mat-color($homeraccent);
 body {
   margin: 0;
   display: flex;
-  // overflow: hidden;
   flex-direction: column;
 }
 
@@ -90,8 +70,6 @@ body {
 gridster {
   background: #f2f2f2 !important;
 }
-
-
 
 gridster-item {
   box-sizing: border-box;
@@ -115,7 +93,6 @@ gridster-item {
   margin-top: 8px;
   display: inline-block;
   color: #909090;
-  /* color: #e4e4e4; */
   font-size: 12px;
   text-transform: uppercase;
 }
@@ -128,13 +105,13 @@ gridster-item {
 }
 
 .box-icon-header {
-  font-size: 16px; 
+  font-size: 16px;
 }
 
 .pull-right {
   font-size: 16px;
   color: #333;
-  text-decoration: none;  
+  text-decoration: none;
 }
 
 [draggable] {
@@ -156,11 +133,11 @@ gridster-item {
   z-index: 9999;
 }
 
-.detail-container .mat-tab-body-wrapper {
+.detail-container .mat-mdc-tab-body-wrapper {
     height: 100%
 }
 
-.out-window .mat-tab-body-content.ng-trigger.ng-trigger-translateTab {
+.out-window .mat-mdc-tab-body-content.ng-trigger.ng-trigger-translateTab {
   height: calc(100vh - 3.05rem) !important;
 }
 .out-window .ngx-json-viewer {
@@ -168,7 +145,7 @@ gridster-item {
 }
 login-layout {
   mat-card-header {
-    .mat-card-header-text {
+    .mat-mdc-card-header-text {
       margin: auto;
     }
   }
@@ -197,7 +174,7 @@ ace-editor {
 .md-drppicker .ranges ul li button.active {
     border-radius: 3px;
 }
-.mat-dialog-content {
+.mat-mdc-dialog-content {
   max-height: 100vh;
 }
 .mat-toolbar-row, .mat-toolbar-single-row {
@@ -227,7 +204,7 @@ h3 {
     background-color: rgb(243, 243, 243) !important;
 }
 /* export buttons */
-.mat-figure .mat-raised-button:not([class*=mat-elevation-z]) {
+.mat-figure .mat-mdc-raised-button:not([class*=mat-elevation-z]) {
     width: 80%;
     height: 80%;
 }
@@ -236,12 +213,13 @@ h3 {
     background: #ffffff;
 }
 /* grid settings box */
-.mat-checkbox-layout .mat-checkbox-label {
+.mat-mdc-checkbox-layout .mat-mdc-checkbox-label,
+.mat-internal-form-field > label {
     line-height: 24px;
     min-width: 95px;
 }
 /* modal-resizable (white space) */
-.modal-resizable .mat-dialog-content {
+.modal-resizable .mat-mdc-dialog-content {
   max-height: initial !important;
 }
 
@@ -279,10 +257,10 @@ h3 {
     background-color: #10c1cf !important;
     color: #000 !important;
 }
-.mat-tab-body-content {
+.mat-mdc-tab-body-content {
   overflow: hidden !important;
 }
-.copysnack .mat-simple-snackbar-action {
+.copysnack .mat-mdc-snack-bar-action {
   color: #1cdda0 !important;
 }
 .segment-value{

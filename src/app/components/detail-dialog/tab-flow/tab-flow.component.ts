@@ -12,12 +12,13 @@ import {
     ChangeDetectorRef,
     ViewEncapsulation
 } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { MesagesData } from '../tab-messages/tab-messages.component';
 import { Functions } from '@app/helpers/functions';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
+    standalone: false,
     selector: 'app-tab-flow',
     templateUrl: './tab-flow.component.html',
     styleUrls: ['./tab-flow.component.scss'],
