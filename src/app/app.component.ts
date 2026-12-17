@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectionStrategy  } from '@angular/core';
 import { CallTransactionService, SearchCallService} from './services';
 import { Functions } from './helpers/functions';
 
-import * as moment from 'moment';
+import moment from 'moment';
 import { CallReportService } from './services/call/report.service';
 import { ChangeDetectorRef } from '@angular/core';
 

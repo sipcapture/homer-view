@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Functions } from '../../../helpers/functions';
 import { ChangeDetectorRef } from '@angular/core';
 

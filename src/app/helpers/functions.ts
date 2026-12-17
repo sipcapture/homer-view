@@ -1,4 +1,4 @@
-import * as moment from 'moment';
+import moment from 'moment';
 import { Md5 } from 'ts-md5/dist/md5';
 export class Functions {
     static newGuid() {
@@ -322,8 +322,11 @@ export class Functions {
     }
     static saveToFile(data, filename, type = 'application/octet-stream') {
         const file = new Blob([data], {type});
-        if (window.navigator.msSaveOrOpenBlob) {// IE10+
-            window.navigator.msSaveOrOpenBlob(file, filename);
+        const ieNavigator = window.navigator as Navigator & {
+            msSaveOrOpenBlob?: (blob: Blob, defaultName?: string) => boolean;
+        };
+        if (ieNavigator.msSaveOrOpenBlob) {// IE10+
+            ieNavigator.msSaveOrOpenBlob(file, filename);
         } else { // Others
             const a = document.createElement('a');
             const url = URL.createObjectURL(file);

@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { ChartType, ChartDataset, ChartOptions } from 'chart.js';
+import { ChartDataset, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { Functions } from '@app/helpers/functions';
 
@@ -90,7 +90,7 @@ export class TabQosComponent implements OnInit {
     };
 
     public chartLabels: string[] = [];
-    public chartType: ChartType = 'bar';
+    public chartType: 'bar' = 'bar';
     public chartLegend = true;
     public chartData: ChartDataset<'bar'>[] = [
         {

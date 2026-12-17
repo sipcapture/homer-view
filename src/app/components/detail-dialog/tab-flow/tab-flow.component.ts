@@ -12,7 +12,7 @@ import {
     ChangeDetectorRef,
     ViewEncapsulation
 } from '@angular/core';
-import * as moment from 'moment';
+import moment from 'moment';
 import { MesagesData } from '../tab-messages/tab-messages.component';
 import { Functions } from '@app/helpers/functions';
 import { MatSnackBar } from '@angular/material/snack-bar';
