@@ -18,6 +18,7 @@ import { Functions } from '@app/helpers/functions';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
+    standalone: false,
     selector: 'app-tab-flow',
     templateUrl: './tab-flow.component.html',
     styleUrls: ['./tab-flow.component.scss'],

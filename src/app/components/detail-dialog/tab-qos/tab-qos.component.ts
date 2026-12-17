@@ -6,6 +6,7 @@ import * as moment from 'moment';
 import { Functions } from '@app/helpers/functions';
 
 @Component({
+    standalone: false,
     selector: 'app-tab-qos',
     templateUrl: './tab-qos.component.html',
     styleUrls: ['./tab-qos.component.scss'],

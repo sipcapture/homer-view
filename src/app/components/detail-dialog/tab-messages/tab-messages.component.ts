@@ -20,6 +20,7 @@ export interface MesagesData {
 }
 
 @Component({
+    standalone: false,
     selector: 'app-tab-messages',
     templateUrl: './tab-messages.component.html',
     styleUrls: ['./tab-messages.component.scss'],

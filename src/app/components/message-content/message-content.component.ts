@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector: 'app-message-content',
     templateUrl: './message-content.component.html',
     styleUrls: ['./message-content.component.css']

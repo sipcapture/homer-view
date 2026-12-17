@@ -7,6 +7,7 @@ import { ConstValue } from '../../../models';
 
 
 @Component({
+    standalone: false,
   selector: 'app-tab-export',
   templateUrl: './tab-export.component.html',
   styleUrls: ['./tab-export.component.css']

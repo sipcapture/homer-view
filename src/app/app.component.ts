@@ -7,6 +7,7 @@ import { CallReportService } from './services/call/report.service';
 import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
+    standalone: false,
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
